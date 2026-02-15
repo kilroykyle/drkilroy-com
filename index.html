@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --surface: #1a1a1a;
+            --surface-light: #2a2a2a;
+            --orange: #ff6b00;
+            --orange-light: #ffa500;
+            --green: #00ff88;
+            --red: #ff4444;
+            --text: #ffffff;
+            --text-dim: #999;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: var(--bg);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .header p {
+            color: var(--bg);
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Net Worth Display */
+        .net-worth {
+            background: var(--surface);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 2px solid var(--orange);
+        }
+
+        .net-worth-label {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+
+        .net-worth-value {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .net-worth-change {
+            font-size: 1.3rem;
+            color: var(--green);
+        }
+
+        .net-worth-goal {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--surface-light);
+            color: var(--text-dim);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--surface-light);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--orange);
+        }
+
+        .card-badge {
+            background: var(--orange);
+            color: var(--bg);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Account Items */
+        .account-item {
+            padding: 20px;
+            background: var(--surface-light);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .account-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .account-balance {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .account-gain {
+            font-size: 0.95rem;
+            color: var(--green);
+        }
+
+        .account-gain.negative {
+            color: var(--red);
+        }
+
+        /* Crypto Holdings */
+        .crypto-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--surface-light);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .crypto-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .crypto-amount {
+            text-align: right;
+        }
+
+        .crypto-value {
+            font-size: 1.2rem;
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .crypto-units {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        /* Alpha Hunters */
+        .hunter-item {
+            padding: 20px;
+            background: var(--surface-light);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hunter-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--bg);
+        }
+
+        .hunter-info {
+            flex: 1;
+        }
+
+        .hunter-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .hunter-handle {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .hunter-specialty {
+            font-size: 0.85rem;
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        /* Goals Section */
+        .goal-item {
+            padding: 25px;
+            background: var(--surface-light);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .goal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .goal-date {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .goal-progress {
+            background: var(--bg);
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .goal-progress-bar {
+            background: linear-gradient(90deg, var(--orange), var(--orange-light));
+            height: 100%;
+            transition: width 0.5s;
+        }
+
+        .goal-status {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .net-worth-value {
+                font-size: 3rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+        }
+
+        /* Update Timestamp */
+        .update-time {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-top: 40px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🚀 Portfolio Command Center</h1>
+            <p>Kyle's Path to Financial Freedom</p>
+        </div>
+
+        <!-- Net Worth Display -->
+        <div class="net-worth">
+            <div class="net-worth-label">TOTAL NET WORTH</div>
+            <div class="net-worth-value">$92,347</div>
+            <div class="net-worth-change">↑ $20,405 All-Time (+28.3%)</div>
+            <div class="net-worth-goal">
+                <strong>Next Milestone:</strong> $100,000 (8.3% away)
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid">
+            <!-- Acorns Accounts -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🌱 Acorns Investments</div>
+                    <div class="card-badge">$41,348</div>
+                </div>
+
+                <div class="account-item">
+                    <div class="account-name">
+                        <span>Later (IRA)</span>
+                        <span>🔒</span>
+                    </div>
+                    <div class="account-balance">$25,786.05</div>
+                    <div class="account-gain">+$13,161.05 (+104.04%)</div>
+                </div>
+
+                <div class="account-item">
+                    <div class="account-name">
+                        <span>Invest (Taxable)</span>
+                        <span>💰</span>
+                    </div>
+                    <div class="account-balance">$15,561.64</div>
+                    <div class="account-gain">+$7,243.13 (+17.23%)</div>
+                </div>
+            </div>
+
+            <!-- Crypto Holdings -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">₿ Crypto Portfolio</div>
+                    <div class="card-badge">~$18-20k</div>
+                </div>
+
+                <div class="crypto-item">
+                    <div>
+                        <div class="crypto-name">Bitcoin (BTC)</div>
+                        <div class="crypto-units">0.13019411 BTC</div>
+                    </div>
+                    <div class="crypto-amount">
+                        <div class="crypto-value">~$13,000</div>
+                    </div>
+                </div>
+
+                <div class="crypto-item">
+                    <div>
+                        <div class="crypto-name">USDC</div>
+                        <div class="crypto-units">2,000.01 USDC</div>
+                    </div>
+                    <div class="crypto-amount">
+                        <div class="crypto-value">$2,000</div>
+                    </div>
+                </div>
+
+                <div class="crypto-item">
+                    <div>
+                        <div class="crypto-name">XRP</div>
+                        <div class="crypto-units">514.04 XRP</div>
+                    </div>
+                    <div class="crypto-amount">
+                        <div class="crypto-value">~$1,500</div>
+                    </div>
+                </div>
+
+                <div class="crypto-item">
+                    <div>
+                        <div class="crypto-name">XLM (Stellar)</div>
+                        <div class="crypto-units">2,702.21 XLM</div>
+                    </div>
+                    <div class="crypto-amount">
+                        <div class="crypto-value">~$1,000</div>
+                    </div>
+                </div>
+
+                <div class="crypto-item">
+                    <div>
+                        <div class="crypto-name">Altcoins + Memes</div>
+                        <div class="crypto-units">ICP, AERO, PEPE, BONK, etc.</div>
+                    </div>
+                    <div class="crypto-amount">
+                        <div class="crypto-value">~$500-1k</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assets & Liabilities -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🚗 Vehicles</div>
+                    <div class="card-badge">$52,000</div>
+                </div>
+
+                <div class="account-item">
+                    <div class="account-name">
+                        <span>2021 Toyota Tundra SR5</span>
+                        <span>🚚</span>
+                    </div>
+                    <div class="account-balance">~$45,000</div>
+                    <div class="account-gain negative">-$20,000 loan @ 6% APR</div>
+                </div>
+
+                <div class="account-item">
+                    <div class="account-name">
+                        <span>2019 Yamaha MT07</span>
+                        <span>🏍️</span>
+                    </div>
+                    <div class="account-balance">~$7,000</div>
+                    <div class="account-gain">PAID OFF ✅</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">💼 Business</div>
+                </div>
+
+                <div class="account-item">
+                    <div class="account-name">
+                        <span>Kyle Kilroy Electrical</span>
+                        <span>⚡</span>
+                    </div>
+                    <div style="color: var(--text-dim); margin-top: 10px;">
+                        Licensed Electrician since July 2015<br>
+                        Service Area: Walpole, MA + Greater Boston<br>
+                        Contact: 781-492-4278
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2026 Life Goals -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🎯 2026 Life Goals</div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-title">💍 Proposal + Marriage</div>
+                    <div class="goal-date">Mid-Summer 2026</div>
+                </div>
+                <div class="goal-progress">
+                    <div class="goal-progress-bar" style="width: 15%"></div>
+                </div>
+                <div class="goal-status">Planning phase • Ring shopping • Budget prep</div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-title">🏠 Buy Property</div>
+                    <div class="goal-date">2026</div>
+                </div>
+                <div class="goal-progress">
+                    <div class="goal-progress-bar" style="width: 10%"></div>
+                </div>
+                <div class="goal-status">Research phase • Down payment savings • Pre-approval needed</div>
+            </div>
+
+            <div class="goal-item">
+                <div class="goal-header">
+                    <div class="goal-title">💰 $100k Net Worth</div>
+                    <div class="goal-date">Q1/Q2 2026</div>
+                </div>
+                <div class="goal-progress">
+                    <div class="goal-progress-bar" style="width: 92%"></div>
+                </div>
+                <div class="goal-status">$92,347 / $100,000 (92.3%) • $7,653 to go!</div>
+            </div>
+        </div>
+
+        <!-- Alpha Hunters Feed -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🔍 Alpha Hunter Network</div>
+                <div class="card-badge">7 Tracked</div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">GF</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">Gregory, FTA</div>
+                    <div class="hunter-handle">@gregory_FTA</div>
+                    <div class="hunter-specialty">Infrastructure • Supply Chain</div>
+                </div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">DN</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">Dan Nystedt</div>
+                    <div class="hunter-handle">@dnystedt</div>
+                    <div class="hunter-specialty">Tech Infrastructure</div>
+                </div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">P</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">Pentoshi</div>
+                    <div class="hunter-handle">@Pentosh1</div>
+                    <div class="hunter-specialty">Crypto Trading • Called BTC $64k top</div>
+                </div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">WW</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">Willy Woo</div>
+                    <div class="hunter-handle">@woonomic</div>
+                    <div class="hunter-specialty">Bitcoin On-Chain Analytics</div>
+                </div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">LA</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">Lyn Alden</div>
+                    <div class="hunter-handle">@LynAldenContact</div>
+                    <div class="hunter-specialty">Macro Economics • Commodities</div>
+                </div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">CC</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">CryptoCred</div>
+                    <div class="hunter-handle">@CryptoCred</div>
+                    <div class="hunter-specialty">Technical Analysis • Education</div>
+                </div>
+            </div>
+
+            <div class="hunter-item">
+                <div class="hunter-avatar">RP</div>
+                <div class="hunter-info">
+                    <div class="hunter-name">Raoul Pal</div>
+                    <div class="hunter-handle">@RaoulGMI</div>
+                    <div class="hunter-specialty">Global Macro • Real Vision CEO</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Timestamp -->
+        <div class="update-time">
+            Last Updated: February 2, 2026 at 1:40 AM EST<br>
+            Manual tracking • Coinbase API integration in progress<br>
+            🚀 Built with love by Rocket
+        </div>
+    </div>
+
+    <script>
+        // Future: Live Coinbase API integration
+        // Future: Real-time price updates
+        // Future: Auto-refresh portfolio values
+        console.log('Portfolio Dashboard v2.0 - Kyle Kilroy');
+        console.log('Net Worth: $92,347');
+        console.log('Next Goal: $100,000 (8.3% away)');
+    </script>
+</body>
+</html>
